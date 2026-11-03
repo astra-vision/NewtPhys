@@ -2,6 +2,31 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
+.interactive-embed {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.interactive-pipeline-embed {
+  height: 440px;
+}
+
+.interactive-chart-embed {
+  height: 680px;
+}
+
+@media screen and (max-width: 768px) {
+  .interactive-pipeline-embed {
+    height: 300px;
+  }
+
+  .interactive-chart-embed {
+    height: 560px;
+  }
+}
+
 
 .footer .icon-link {
     font-size: 25px;
@@ -101,12 +126,141 @@ body {
 
 .teaser .hero-body {
   padding-top: 0;
-  padding-bottom: 3rem;
+  padding-bottom: 1.5rem;
 }
 
 .teaser {
   font-family: 'Google Sans', sans-serif;
 }
+
+.publication-kind {
+  margin: -0.25rem 0 1.25rem;
+  color: #3273dc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.section-eyebrow {
+  margin-bottom: 0.5rem;
+  color: #3273dc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.abstract-disclosure {
+  max-width: 800px;
+  margin: 0.5rem auto 0;
+}
+
+.abstract-disclosure summary {
+  width: fit-content;
+  margin: 0 auto;
+  color: #3273dc;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.abstract-disclosure summary:focus-visible {
+  outline: 2px solid #3273dc;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.abstract-disclosure .content {
+  margin-top: 1rem;
+  text-align: left;
+  line-height: 1.65;
+}
+
+.dataset-videos {
+  margin-top: 2.5rem;
+}
+
+.findings-preview {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  background: #f8faff;
+}
+
+.findings-preview-heading {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+}
+
+.findings-preview-heading .subtitle {
+  color: #526078;
+  line-height: 1.55;
+}
+
+.finding-grid {
+  justify-content: center;
+}
+
+.finding-detail {
+  padding-top: 2rem;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid #e3e9f4;
+  scroll-margin-top: 1.5rem;
+}
+
+.dataset-map-explorer {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.finding-card {
+  display: block;
+  height: 100%;
+  padding: 1.35rem;
+  color: #26344f;
+  background: #fff;
+  border: 1px solid #e3e9f4;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(32, 54, 94, 0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.finding-card:hover,
+.finding-card:focus-visible {
+  color: #1e3155;
+  border-color: #9bbbea;
+  box-shadow: 0 14px 28px rgba(32, 54, 94, 0.12);
+  transform: translateY(-3px);
+}
+
+.finding-card:focus-visible {
+  outline: 3px solid rgba(50, 115, 220, 0.32);
+  outline-offset: 3px;
+}
+
+.finding-number {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: #3273dc;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.finding-card h3 {
+  margin-bottom: 0.55rem;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.finding-card p {
+  margin: 0;
+  color: #59677f;
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+
 
 
 .publication-title {

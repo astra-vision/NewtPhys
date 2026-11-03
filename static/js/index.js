@@ -443,4 +443,21 @@ $(document).ready(function() {
     bulmaSlider.attach();
     initMapOverlayPlayer();
 
+    // Size Finding 01 charts to their actual content rather than a fixed viewport.
+    document.querySelectorAll('#finding-1-details iframe').forEach(function(frame) {
+      function fitChart() {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.body) return;
+        var updateHeight = function() {
+          var style = frame.contentWindow.getComputedStyle(doc.body);
+          frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height +
+            parseFloat(style.marginTop) + parseFloat(style.marginBottom)) + 'px';
+        };
+        updateHeight();
+        new ResizeObserver(updateHeight).observe(doc.body);
+      }
+      frame.addEventListener('load', fitChart);
+      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fitChart();
+    });
+
 })

@@ -38,11 +38,11 @@
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="#abstract">Abstract</a>
+      <a class="navbar-item" href="#findings">Findings</a>
       <a class="navbar-item" href="#dataset">Dataset</a>
       <a class="navbar-item" href="#benchmark">Benchmark</a>
       <a class="navbar-item" href="./vqa/">VQA Viewer</a>
-      <a class="navbar-item" href="#results">Results</a>
+      <a class="navbar-item" href="#results">Detailed findings</a>
       <a class="navbar-item" href="#BibTeX">BibTeX</a>
     </div>
   </div>
@@ -55,6 +55,7 @@
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">🍎 NewtPhys: Do Foundation Models Understand Newtonian Physics?</h1>
+          <p class="publication-kind">DATASET + STUDY</p>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="https://sebo-the-tramp.github.io/">Sebastian Cavada</a><sup>3,*</sup>,</span>
@@ -119,11 +120,19 @@
                   <span class="icon">
                       <i class="fas fa-chart-line"></i>
                   </span>
-                  <span>Results</span>
+                  <span>Findings</span>
                 </a>
               </span>
             </div>
           </div>
+          <details class="abstract-disclosure" id="abstract">
+            <summary>Read the abstract</summary>
+            <div class="content">
+              <p>
+            Previous work has evaluated physics reasoning in foundation models using synthetic or semi-synthetic scenes and visual question-answering tasks. However, these benchmarks emphasize high-level events and lack the visual fidelity required to assess true low-level Newtonian understanding. We introduce <strong>NewtPhys</strong>, a 4D physically annotated dataset built from multiview images of real-world scenes with physics-grounded simulations. The dataset provides dense, fine-grained annotations across timesteps, including 3D forces and per-pixel physical quantities, bridging the gap between simplistic synthetic setups and realistic visual complexity. Using NewtPhys, we systematically evaluate 54 VLMs and 10 VFMs and reveal limitations in low-level physics reasoning. Beyond benchmarking, our dataset enables future research in physics-grounded vision and the development of next-generation physics-aware evaluations.
+          </p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -132,9 +141,6 @@
 
 <section class="hero teaser">
   <div class="container is-max-desktop">
-  <h1 class="subtitle has-text-centered">
-    <strong>NewtPhys is a 4D force-wise physically annotated dataset of 11k sequences (730k). Our benchmark provides ground for VLM and VFM evaluation, with pixel-wise annotation and a large corpus of 140k VQA</strong>
-  </h1>
     <div class="hero-body">
       <div class="columns is-vcentered">
         <div class="column is-three-quarters">
@@ -167,13 +173,93 @@
 </section>
 
 
-<section class="section map-overlay-section">
+
+
+
+
+
+<section class="section findings-preview" id="findings">
+  <div class="container is-max-desktop">
+    <div class="findings-preview-heading has-text-centered">
+      <p class="section-eyebrow">What we learn</p>
+      <h2 class="title is-3">Five findings about physics understanding</h2>
+      <p class="subtitle is-6">NewtPhys makes it possible to measure not only performance, but also where that performance comes from—and where it breaks down.</p>
+    </div>
+    <div class="columns is-multiline is-variable is-4 finding-grid">
+      <div class="column is-one-third-desktop is-half-tablet">
+        <a class="finding-card" id="finding-1" href="#finding-1-details">
+          <span class="finding-number">01</span>
+          <h3>VLM progress is slow</h3>
+          <p>Even strong models remain unreliable on the hardest low-level Newtonian questions.</p>
+        </a>
+      </div>
+      <div class="column is-one-third-desktop is-half-tablet">
+        <a class="finding-card" id="finding-2" href="#finding-2-details">
+          <span class="finding-number">02</span>
+          <h3>Understanding mostly emerges from LLMs</h3>
+          <p>Language-model capacity is a central driver of the physics gains observed in multimodal systems.</p>
+        </a>
+      </div>
+      <div class="column is-one-third-desktop is-half-tablet">
+        <a class="finding-card" id="finding-3" href="#finding-3-details">
+          <span class="finding-number">03</span>
+          <h3>Existing tools do not close the gap</h3>
+          <p>Current visual representations and external tools are not sufficient for robust physics understanding.</p>
+        </a>
+      </div>
+      <div class="column is-one-third-desktop is-half-tablet">
+        <a class="finding-card" id="finding-4" href="#finding-4-details">
+          <span class="finding-number">04</span>
+          <h3>Prompting can help</h3>
+          <p>Careful prompting can substantially improve the way models reason about physical events.</p>
+        </a>
+      </div>
+      <div class="column is-one-third-desktop is-half-tablet">
+        <a class="finding-card" id="finding-5" href="#finding-5-details">
+          <span class="finding-number">05</span>
+          <h3>Spatial emergence is still in its infancy</h3>
+          <p>Strong broad perception does not yet translate into dependable spatial and physical reasoning.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="section" id="dataset">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Dataset</h2>
+        <div class="content has-text-justified">
+          <p>
+            NewtPhys combines real-world DL3DV scenes with Google Scanned Objects, both represented as 3D Gaussian Splats, and simulates their interactions with a customized Newtonian solver derived from Simplicits. This makes it possible to script realistic scenes with rigid and deformable objects while recording collisions, inertia, gravity, deformation, and material stress over time.
+          </p>
+          <p>
+            The dataset uses 53 scenes and 109 objects, with 333 object trainings across physical-property variations. It contains 11K sequences rendered at 25 FPS, totaling 730K frames, and provides six dense per-pixel annotations: collisions, gravity force, material segmentation, instances, scene flow, and deformation gradient.
+          </p>
+        </div>
+        <iframe
+          src="./interactive_plots/pipeline_v6.html"
+          title="Interactive NewtPhys dataset construction pipeline"
+          loading="lazy"
+          scrolling="no"
+          class="interactive-embed interactive-pipeline-embed">
+        </iframe>
+        <p class="has-text-centered">
+          Dataset construction from multiview scenes and scanned objects to rendered sequences, pixel-aligned physical maps, VQA generation, and physics probing.
+        </p>
+
+<section class="section map-overlay-section dataset-map-explorer">
   <div class="container map-overlay-container">
     <div class="map-overlay-card">
       <div class="content has-text-centered">
-        <h2 class="title is-4">Rendered Videos + Physics Map Overlay</h2>
+        <h2 class="title is-3">Explore rendered sequences and physics maps</h2>
         <p class="map-overlay-intro">
-          Select a scene and a precomputed overlay video.
+          Switch between rendered RGB video and pixel-aligned annotations for segmentation, tracking, geometry, motion, and dynamics.
         </p>
       </div>
 
@@ -336,117 +422,6 @@
   </div>
 </section>
 
-
-<section class="hero is-light is-small">
-  <div class="hero-body">
-    <div class="container">
-       <div class="content has-text-centered">
-        <h2 class="title is-4">More Rendered Videos</h2>
-      </div>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-sim-overview">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/_fps-25_render.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-one">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-1_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-12_20251213_211001.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-five">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-5_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-0_20251214_082135.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-ten">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-10_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-109_20251217_011044.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-one-b">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-1_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-46_20251213_221154.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-three">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-3_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-103_20251212_055810.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-four">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-4_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-104_20251212_112254.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-five-b">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-5_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-42_20251214_130817.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-six">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-6_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-13_20251214_155719.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-sim-ten-b">
-          <video autoplay controls muted loop playsinline height="100%">
-            <source src="./sims/c-1_no-10_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-121_20251217_020415.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="section" id="abstract">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Previous work has evaluated physics reasoning in foundation models using synthetic or semi-synthetic scenes and visual question-answering tasks. However, these benchmarks emphasize high-level events and lack the visual fidelity required to assess true low-level Newtonian understanding. We introduce <strong>NewtPhys</strong>, a 4D physically annotated dataset built from multiview images of real-world scenes with physics-grounded simulations. The dataset provides dense, fine-grained annotations across timesteps, including 3D forces and per-pixel physical quantities, bridging the gap between simplistic synthetic setups and realistic visual complexity. Using NewtPhys, we systematically evaluate 54 VLMs and 10 VFMs and reveal limitations in low-level physics reasoning. Beyond benchmarking, our dataset enables future research in physics-grounded vision and the development of next-generation physics-aware evaluations.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="section" id="dataset">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Dataset</h2>
-        <div class="content has-text-justified">
-          <p>
-            NewtPhys combines real-world DL3DV scenes with Google Scanned Objects, both represented as 3D Gaussian Splats, and simulates their interactions with a customized Newtonian solver derived from Simplicits. This makes it possible to script realistic scenes with rigid and deformable objects while recording collisions, inertia, gravity, deformation, and material stress over time.
-          </p>
-          <p>
-            The dataset uses 53 scenes and 109 objects, with 333 object trainings across physical-property variations. It contains 11K sequences rendered at 25 FPS, totaling 730K frames, and provides six dense per-pixel annotations: collisions, gravity force, material segmentation, instances, scene flow, and deformation gradient.
-          </p>
-        </div>
-        <figure class="image">
-          <img src="./static/images/newtphys/pipeline_v3.png"
-               alt="NewtPhys dataset construction pipeline.">
-        </figure>
-        <p class="has-text-centered">
-          Dataset construction from multiview scenes and scanned objects to rendered sequences, pixel-aligned physical maps, VQA generation, and physics probing.
-        </p>
-
         <h3 class="title is-4">Supplementary Statistics</h3>
         <div class="columns is-vcentered">
           <div class="column is-three-quarters">
@@ -533,6 +508,78 @@
         </p>
 
         <div id="dataset-sunburst-anchor"></div>
+
+<section class="dataset-videos" aria-labelledby="dataset-videos-title">
+  <div class="hero-body">
+    <div class="container">
+       <div class="content has-text-centered">
+        <h3 class="title is-4" id="dataset-videos-title">More Rendered Videos</h3>
+      </div>
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-sim-overview">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/_fps-25_render.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-one">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-1_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-12_20251213_211001.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-five">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-5_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-0_20251214_082135.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-ten">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-10_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-109_20251217_011044.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-one-b">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-1_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-46_20251213_221154.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-three">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-3_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-103_20251212_055810.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-four">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-4_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-104_20251212_112254.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-five-b">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-5_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-42_20251214_130817.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-six">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-6_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-13_20251214_155719.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-sim-ten-b">
+          <video autoplay controls muted loop playsinline height="100%">
+            <source src="./sims/c-1_no-10_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-121_20251217_020415.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
       </div>
     </div>
   </div>
@@ -654,31 +701,22 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3">Results</h2>
-        <div class="content has-text-justified">
-          <p>
-            Across 54 VLMs, NewtPhys reveals a large gap between broad multimodal competence and low-level physical understanding. Models remain weak on mechanics and material-property estimation, and even strong families improve only modestly on the hardest Newtonian categories.
-          </p>
-          <p>
-            The paper further shows that performance on common multimodal benchmarks is only weakly aligned with low-level physics accuracy, which suggests that current notions of common sense do not adequately measure Newtonian understanding.
-          </p>
-        </div>
-
-        <h3 class="title is-4">VLM Benchmarking</h3>
-        <div class="content has-text-justified">
-          <p>
-            The first result block follows the main paper analysis of how VLMs perform on fundamental physics. With the exception of the strongest families, most models operate in a low-accuracy regime on NewtPhys, and the gap is most visible once reasoning requires force, collision, or material-property estimation rather than broad spatial plausibility.
-          </p>
+        <h2 class="title is-3">Findings in detail</h2>
+        <article class="finding-detail" id="finding-1-details" aria-labelledby="finding-1-title">
+        <p class="section-eyebrow">Finding 01 · Paper §4.1</p>
+        <h3 class="title is-4" id="finding-1-title">VLM progress is slow</h3>
+        <div class="content">
+          <p>Broad multimodal competence does not yet translate into reliable Newtonian understanding. Across 54 VLMs, the gap is especially visible when questions require mechanics or material-property estimation rather than recognizing objects or describing a scene.</p>
+          <p>Compare model families in the interactive chart, then explore the physics categories below. The breakdown shows where stronger models improve and which physical quantities remain difficult to infer.</p>
         </div>
         <div class="columns is-vcentered">
           <div class="column is-two-thirds">
-            <figure class="image">
-              <img src="./static/images/newtphys/15K_acc_category_family_biggest.png"
-                   alt="Overall VQA performance across model families.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              Overall VQA performance of the largest model per family.
-            </p>
+            <iframe
+              src="./interactive_plots/acc_category_family_biggest.html"
+              title="Interactive overall VQA performance across model families"
+              loading="lazy"
+              class="interactive-embed interactive-chart-embed">
+            </iframe>
           </div>
           <div class="column">
             <figure class="image">
@@ -691,38 +729,45 @@
           </div>
         </div>
 
-        <h3 class="title is-4">Physics Categories</h3>
-        <div class="content has-text-justified">
-          <p>
-            The paper shows that material identification is noticeably easier than estimating density, Young's modulus, or Poisson ratio, which require finer physical interpretation. Softer objects also tend to be easier for models because deformation offers stronger visual cues, while increasing scene complexity does not uniformly hurt every category.
-          </p>
+        <div class="content">
+          <p>Within physics categories, material identification is easier than estimating density, Young’s modulus, or Poisson ratio. Explore the interactive breakdown below to compare models across these physical properties.</p>
         </div>
-        <div class="columns is-vcentered">
-          <div class="column is-three-fifths">
-            <figure class="image">
-              <img src="./static/images/newtphys/acc_physics_sub_category_model.png"
-                   alt="Physics sub-category performance across models.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              Physics-specific breakdown across density, mass, material identification, Poisson ratio, Young's modulus, collision, and kinematics.
-            </p>
-          </div>
-          <div class="column">
-            <figure class="image" style="margin-bottom: 1rem;">
-              <img src="./static/images/newtphys/yms_material_understanding.png"
-                   alt="Material understanding under Young's modulus variations.">
-            </figure>
-            <figure class="image">
-              <img src="./static/images/newtphys/numobj_curve_category_model_best10.png"
-                   alt="Performance trends with increasing number of objects.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              Variation analyses for object softness and scene complexity.
-            </p>
-          </div>
-        </div>
+        <iframe
+          src="./interactive_plots/acc_physics_sub_category_model.html"
+          title="Interactive physics sub-category performance across models"
+          loading="lazy"
+          class="interactive-embed interactive-chart-embed">
+        </iframe>
 
-        <h3 class="title is-4">Common-Sense Correlation</h3>
+        </article>
+
+        <article class="finding-detail" id="finding-2-details" aria-labelledby="finding-2-title">
+          <p class="section-eyebrow">Finding 02 · Paper §4.2</p>
+          <h3 class="title is-4" id="finding-2-title">Understanding mostly emerges from LLMs</h3>
+          <div class="content">
+            <p>Do correct answers reflect visual understanding or language-model priors? Masking the objects mentioned in a question actually improves performance for roughly a third of the 31 video models tested. Many of these models are large, suggesting that they can answer using prior knowledge and clues in the question without relying on the relevant visual evidence.</p>
+            <p>Counterfactual questions probe hypothetical changes to gravity, object position, or size. Models perform similarly or better when position or size changes, but struggle more with lower gravity. “What if” formulations may encourage reasoning, while unfamiliar physical conditions remain challenging.</p>
+          </div>
+          <div class="columns is-vcentered">
+            <div class="column">
+              <figure>
+                <img src="./static/images/newtphys/ablation_llmbias_baseline_change_model.png" alt="Figure 7: Change in VQA performance when the relevant objects are masked, showing improvements for some models despite removing visual evidence." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">Figure 7 · Masked ROI. Some models improve when the relevant objects are hidden, exposing reliance on language priors.</figcaption>
+              </figure>
+            </div>
+            <div class="column">
+              <figure>
+                <img src="./static/images/newtphys/counterfactual_absolute_model.png" alt="Figure 8: Model performance on factual and counterfactual questions with lower gravity or changes to object position and size." loading="lazy">
+                <figcaption class="has-text-centered is-size-7">Figure 8 · Counterfactual VQAs. Models handle hypothetical position and size changes more readily than unfamiliar lower-gravity scenarios.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-detail" id="finding-3-details" aria-labelledby="finding-3-title">
+          <p class="section-eyebrow">Finding 03 · Paper §4.3</p>
+          <h3 class="title is-4" id="finding-3-title">Existing tools do not close the gap</h3>
+        <h4 class="title is-5">Common-Sense Correlation</h4>
         <div class="content has-text-justified">
           <p>
             Overall accuracy on NewtPhys correlates with the average performance across eight common-sense benchmarks, but this aggregate trend hides significant per-category discrepancies. Correlations are stronger for categories tied to visual attributes, such as spatial reasoning and viewpoint, while low-level physics categories show much weaker alignment.
@@ -751,7 +796,7 @@
             </p>
           </div>
         </div>
-        <h4 class="title is-5">Category-Level Correlations</h4>
+        <h5 class="title is-6">Category-Level Correlations</h5>
         <div class="columns is-mobile is-multiline">
           <div class="column is-one-third">
             <figure class="image">
@@ -811,9 +856,40 @@
         <p class="has-text-centered">
           The category plots show why aggregate correlations are insufficient: common-sense scores track spatial and viewpoint questions more closely than they track mechanics and material-property reasoning.
         </p>
-        <hr>
+        </article>
 
-        <h3 class="title is-4">VFM Physics Probing</h3>
+        <article class="finding-detail" id="finding-4-details" aria-labelledby="finding-4-title">
+          <p class="section-eyebrow">Finding 04 · Paper §4.4</p>
+          <h3 class="title is-4" id="finding-4-title">Prompting can help</h3>
+          <div class="content">
+            <p>Both cues and question formulation can improve physics VQA performance. Across 31 video VLMs, Figure 10 compares spatial hints, physical hints, and questions rewritten at five expertise levels from child to expert. Spatial cues mainly help smaller models, while physical cues improve most models.</p>
+            <p>Approximate mass provides a similar benefit to exact mass. These gains do not establish whether models reason better from visual evidence or rely more strongly on language priors.</p>
+            <p>Undergraduate-level phrasing generally produces the best performance. Graduate-level wording stays closest to the original NewtPhys questions, while expert-level formulations lead to a wider spread in performance.</p>
+          </div>
+          <figure aria-labelledby="figure-10-caption">
+            <div class="columns is-vcentered">
+              <div class="column">
+                <img src="./static/images/newtphys/ablation_spatial_absolute_model.png" alt="Figure 10(a): VQA accuracy with different combinations of object names, locations, and region-of-interest cues." loading="lazy">
+                <p class="has-text-centered is-size-7">(a) Spatial cues</p>
+              </div>
+              <div class="column">
+                <img src="./static/images/newtphys/ablation_physics_absolute_model.png" alt="Figure 10(b): VQA accuracy with duration, approximate mass, and exact mass cues." loading="lazy">
+                <p class="has-text-centered is-size-7">(b) Physical cues</p>
+              </div>
+              <div class="column">
+                <img src="./static/images/newtphys/levels_baseline_change_model.png" alt="Figure 10(c): Change in VQA performance for questions reformulated from child to expert level, relative to the original NewtPhys questions." loading="lazy">
+                <p class="has-text-centered is-size-7">(c) Expert-to-novice prompting</p>
+              </div>
+            </div>
+            <figcaption class="has-text-centered is-size-7" id="figure-10-caption">
+              Figure 10 · Effects of cues and formulation. Spatial cues mainly help smaller models, physical cues improve most models, and undergraduate phrasing generally performs best. Models with stable performance are faded out.
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="finding-detail" id="finding-5-details" aria-labelledby="finding-5-title">
+          <p class="section-eyebrow">Finding 05 · Paper §4.5</p>
+          <h3 class="title is-4" id="finding-5-title">Spatial emergence is still in its infancy</h3>
         <div class="content has-text-justified">
           <p>
             The paper also evaluates 10 vision foundation models through physics probing. Frozen visual encoders are paired with lightweight decoders to predict collision, gravity, Gravity-OOD, and scene flow signals from NewtPhys. Self-supervised models generally perform best, MiDaS is the strongest fully supervised baseline, and DINO stands out on gravity prediction, but overall performance is still far from a robust physics-grounded representation.
@@ -849,10 +925,14 @@
             </tbody>
           </table>
         </div>
+        </article>
       </div>
     </div>
   </div>
 </section>
+
+
+
 
 
 <section class="section" id="BibTeX">
