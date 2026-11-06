@@ -40,7 +40,7 @@
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="#findings">Findings</a>
       <a class="navbar-item" href="#dataset">Dataset</a>
-      <a class="navbar-item" href="#benchmark">Benchmark</a>
+      <a class="navbar-item" href="#vqa-details">VQA</a>
       <a class="navbar-item" href="./vqa/">VQA Viewer</a>
       <a class="navbar-item" href="#results">Detailed findings</a>
       <a class="navbar-item" href="#BibTeX">BibTeX</a>
@@ -140,21 +140,50 @@
 </section>
 
 <section class="hero teaser">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen teaser-container">
     <div class="hero-body">
-      <div class="columns is-vcentered">
-        <div class="column is-three-quarters">
-          <div style="position: relative;">
-            <figure class="image">
-              <img src="./static/images/newtphys/collage_sl1_sa7_f1_teaser.png"
-                   alt="NewtPhys teaser collage showing physically annotated real-world scenes.">
-            </figure>
-            <img src="./static/images/newtphys/legend.png"
-                 alt="Legend for the teaser overlays."
-                 style="position: absolute; width: 15%; left: 42%; bottom: 1.5%; transform: translateX(-50%);">
+      <div class="columns is-vcentered teaser-media-row">
+        <div class="column teaser-selector-column">
+          <div class="teaser-video-selector" role="group" aria-label="Choose a teaser video">
+            <button class="teaser-video-option is-active" type="button" aria-pressed="true"
+                    data-video-src="./sims/_fps-25_render.mp4">
+              <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="./sims/_fps-25_render.mp4" type="video/mp4">
+              </video>
+              <span>Overview</span>
+            </button>
+            <button class="teaser-video-option" type="button" aria-pressed="false"
+                    data-video-src="./sims/c-1_no-1_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-12_20251213_211001.mp4">
+              <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="./sims/c-1_no-1_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-12_20251213_211001.mp4" type="video/mp4">
+              </video>
+              <span>Single object</span>
+            </button>
+            <button class="teaser-video-option" type="button" aria-pressed="false"
+                    data-video-src="./sims/c-1_no-5_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-0_20251214_082135.mp4">
+              <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="./sims/c-1_no-5_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-0_20251214_082135.mp4" type="video/mp4">
+              </video>
+              <span>Five objects</span>
+            </button>
+            <button class="teaser-video-option" type="button" aria-pressed="false"
+                    data-video-src="./sims/c-1_no-10_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-109_20251217_011044.mp4">
+              <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="./sims/c-1_no-10_d-10_s-dl3dv-all_models-hf-gso_MLP-10_smooth_h-10-40_seed-109_20251217_011044.mp4" type="video/mp4">
+              </video>
+              <span>Ten objects</span>
+            </button>
           </div>
         </div>
-        <div class="column">
+        <div class="column teaser-main-column">
+          <figure class="teaser-video">
+            <video id="teaser-main-video" autoplay muted loop playsinline controls preload="metadata">
+              <source src="./sims/_fps-25_render.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+          </figure>
+        </div>
+        <div class="column teaser-results-column">
           <figure class="image" style="margin-bottom: 0.75rem;">
             <img src="./static/images/newtphys/commonsense_model.png"
                  alt="Common-sense benchmark comparison from the NewtPhys teaser.">
@@ -166,7 +195,7 @@
         </div>
       </div>
       <h2 class="subtitle has-text-centered">
-        <strong>Left:</strong> exemplar scenes with selected overlays such as real-world velocity, visibility, collisions, and forces. <strong>Right:</strong> large-scale benchmarking of 54 VLMs showing that despite reasonable performance on commonsense tasks, current models still struggle to capture Newtonian physics.
+        Select a scene on the left to explore rendered NewtPhys sequences; the original benchmark summary remains visible on the right.
       </h2>
     </div>
   </div>
@@ -253,7 +282,124 @@
           Dataset construction from multiview scenes and scanned objects to rendered sequences, pixel-aligned physical maps, VQA generation, and physics probing.
         </p>
 
-<section class="section map-overlay-section dataset-map-explorer">
+        <div class="detail-switcher" role="group" aria-label="Dataset and VQA details">
+          <button class="detail-toggle-button" type="button" aria-expanded="false" aria-controls="dataset-details" data-detail-target="dataset-details">
+            <span>Dataset details</span>
+            <span class="detail-toggle-icon" aria-hidden="true">+</span>
+          </button>
+          <button class="detail-toggle-button" type="button" aria-expanded="false" aria-controls="vqa-details" data-detail-target="vqa-details">
+            <span>VQA details</span>
+            <span class="detail-toggle-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+
+        <div class="detail-panel" id="dataset-details" hidden>
+          <h3 class="title is-3">Dataset details</h3>
+        <h4 class="title is-4">Dataset statistics</h4>
+        <div class="columns is-vcentered">
+          <div class="column is-three-quarters">
+            <p class="has-text-centered is-size-7"><strong>Sequence characteristics</strong></p>
+            <div class="columns is-mobile">
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_duration.png"
+                       alt="Sequence duration statistics.">
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_collisions_events.png"
+                       alt="Collision statistics.">
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_infov_objects.png"
+                       alt="Visible objects statistics.">
+                </figure>
+              </div>
+            </div>
+
+            <p class="has-text-centered is-size-7"><strong>Object physical properties</strong></p>
+            <div class="columns is-mobile">
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_yms.png"
+                       alt="Young's modulus statistics.">
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_volume.png"
+                       alt="Object volume statistics.">
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_mass.png"
+                       alt="Object mass statistics.">
+                </figure>
+              </div>
+            </div>
+
+            <p class="has-text-centered is-size-7"><strong>Motion and visibility</strong></p>
+            <div class="columns is-mobile">
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_motion.png"
+                       alt="Object motion statistics.">
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_cam_motion.png"
+                       alt="Camera motion statistics.">
+                </figure>
+              </div>
+              <div class="column">
+                <figure class="image">
+                  <img src="./static/images/newtphys/stats_fov_visibility_new.png"
+                       alt="Field-of-view visibility statistics.">
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="column">
+            <p class="has-text-centered is-size-7"><strong>Material distribution</strong></p>
+            <figure class="image">
+              <img src="./static/images/newtphys/stats_material_pie.png"
+                   alt="Material distribution pie chart.">
+            </figure>
+          </div>
+        </div>
+        <p class="has-text-centered">
+          Additional statistics from the supplementary material highlighting sequence duration, collisions, visible object counts, physical properties, motion, visibility, and benchmark distributions.
+        </p>
+
+
+
+        </div>
+
+        <div class="detail-panel" id="vqa-details" hidden>
+          <h3 class="title is-3">VQA details</h3>
+          <div class="content has-text-justified">
+            <p>
+              NewtPhys evaluates low-level Newtonian understanding with 141K automatically generated VQA pairs across material understanding, mechanics, spatial reasoning, viewpoint, temporal reasoning, and permanence.
+            </p>
+          </div>
+          <div class="vqa-viewer-shell">
+            <iframe
+              id="interactive-vqa-frame"
+              src="./nerfies.html"
+              title="Interactive NewtPhys VQA taxonomy"
+              loading="lazy"
+              scrolling="no"
+              class="vqa-viewer-frame">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="map-overlay-section dataset-map-explorer">
   <div class="container map-overlay-container">
     <div class="map-overlay-card">
       <div class="content has-text-centered">
@@ -420,94 +566,7 @@
       </div>
     </div>
   </div>
-</section>
-
-        <h3 class="title is-4">Supplementary Statistics</h3>
-        <div class="columns is-vcentered">
-          <div class="column is-three-quarters">
-            <p class="has-text-centered is-size-7"><strong>Sequence characteristics</strong></p>
-            <div class="columns is-mobile">
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_duration.png"
-                       alt="Sequence duration statistics.">
-                </figure>
-              </div>
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_collisions_events.png"
-                       alt="Collision statistics.">
-                </figure>
-              </div>
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_infov_objects.png"
-                       alt="Visible objects statistics.">
-                </figure>
-              </div>
-            </div>
-
-            <p class="has-text-centered is-size-7"><strong>Object physical properties</strong></p>
-            <div class="columns is-mobile">
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_yms.png"
-                       alt="Young's modulus statistics.">
-                </figure>
-              </div>
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_volume.png"
-                       alt="Object volume statistics.">
-                </figure>
-              </div>
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_mass.png"
-                       alt="Object mass statistics.">
-                </figure>
-              </div>
-            </div>
-
-            <p class="has-text-centered is-size-7"><strong>Motion and visibility</strong></p>
-            <div class="columns is-mobile">
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_motion.png"
-                       alt="Object motion statistics.">
-                </figure>
-              </div>
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_cam_motion.png"
-                       alt="Camera motion statistics.">
-                </figure>
-              </div>
-              <div class="column">
-                <figure class="image">
-                  <img src="./static/images/newtphys/stats_fov_visibility_new.png"
-                       alt="Field-of-view visibility statistics.">
-                </figure>
-              </div>
-            </div>
-          </div>
-          <div class="column">
-            <p class="has-text-centered is-size-7"><strong>Dataset distributions</strong></p>
-            <figure class="image" style="margin-bottom: 1rem;">
-              <img src="./static/images/newtphys/stats_category_pie.png"
-                   alt="Question category distribution.">
-            </figure>
-            <figure class="image">
-              <img src="./static/images/newtphys/stats_material_pie.png"
-                   alt="Material distribution pie chart.">
-            </figure>
-          </div>
-        </div>
-        <p class="has-text-centered">
-          Additional statistics from the supplementary material highlighting sequence duration, collisions, visible object counts, physical properties, motion, visibility, and benchmark distributions.
-        </p>
-
-        <div id="dataset-sunburst-anchor"></div>
+</div>
 
 <section class="dataset-videos" aria-labelledby="dataset-videos-title">
   <div class="hero-body">
@@ -586,122 +645,11 @@
 </section>
 
 
-<section class="section" id="benchmark">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Benchmark</h2>
-        <div class="content has-text-justified">
-          <p>
-            The NewtPhys benchmark evaluates low-level Newtonian understanding through automatically generated visual question answering and pixel-level physics probing. VQA spans six axes of study: material understanding, mechanics, spatial reasoning, viewpoint, temporal reasoning, and permanence.
-          </p>
-          <p>
-            In total, the benchmark contains 141K VQA pairs, including 84K multi-frame and 57K single-frame samples. The study benchmarks 54 vision-language models and extends to 10 vision foundation models through frozen-encoder physics probing on pixel-aligned physical maps.
-          </p>
-        </div>
-
-        <div class="has-text-centered" style="margin-bottom: 1.5rem;">
-          <a class="external-link button is-normal is-rounded is-dark is-disabled"
-             aria-disabled="true"
-             tabindex="-1"
-             disabled>
-            <span class="icon">
-                <i class="fas fa-search"></i>
-            </span>
-            <span>Browse NewtPhys VQA Coming Soon</span>
-          </a>
-        </div>
-
-        <h3 class="title is-4">Qualitative Samples</h3>
-        <div class="columns is-mobile is-multiline">
-          <div class="column is-one-third">
-            <figure class="image">
-              <img src="./static/images/newtphys/outside_plushy.png"
-                   alt="Five objects colliding crop from the NewtPhys qualitative figure.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              5 objects colliding (crop)
-            </p>
-          </div>
-          <div class="column is-one-third">
-            <figure class="image">
-              <img src="./static/images/newtphys/outside_plushy_01.png"
-                   alt="Four soft objects from the NewtPhys qualitative figure.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              4 soft objects
-            </p>
-          </div>
-          <div class="column is-one-third">
-            <figure class="image">
-              <img src="./static/images/newtphys/pencil_outside.png"
-                   alt="Flexible pencil cases crop from the NewtPhys qualitative figure.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              Flexible pencil cases (crop)
-            </p>
-          </div>
-          <div class="column is-one-third">
-            <figure class="image">
-              <img src="./static/images/newtphys/000015.png"
-                   alt="Five objects interacting from the NewtPhys qualitative figure.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              5 objects interacting
-            </p>
-          </div>
-          <div class="column is-one-third">
-            <figure class="image">
-              <img src="./static/images/newtphys/inside_top.png"
-                   alt="Ten objects in free fall from the NewtPhys qualitative figure.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              10 objects in free fall
-            </p>
-          </div>
-          <div class="column is-one-third">
-            <figure class="image">
-              <img src="./static/images/newtphys/inside_plushy_00.png"
-                   alt="Multi-way interactions from the NewtPhys qualitative figure.">
-            </figure>
-            <p class="has-text-centered is-size-7">
-              Multi-way interactions
-            </p>
-          </div>
-        </div>
-        <p class="has-text-centered is-size-7">
-          <strong>NewtPhys (ours)</strong>
-        </p>
-
-        <h3 class="title is-4">Interactive VQA Viewer</h3>
-        <div class="content has-text-justified">
-        </div>
-        <div class="vqa-viewer-shell">
-          <iframe
-            id="interactive-vqa-frame"
-            src="./nerfies.html"
-            title="Interactive NewtPhys VQA viewer"
-            loading="lazy"
-            scrolling="no"
-            class="vqa-viewer-frame">
-          </iframe>
-        </div>
-        <div class="has-text-centered" id="vqa-portal-note" style="margin-top: 1rem;">
-          <!-- <p class="is-size-7">
-            Placeholder for the dedicated interactive VQA website. Once that external URL exists, replace the current placeholder targets with that link.
-          </p> -->
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 <section class="section" id="results">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3">Findings in detail</h2>
+        <h2 class="title is-3">Our findings</h2>
         <article class="finding-detail" id="finding-1-details" aria-labelledby="finding-1-title">
         <p class="section-eyebrow">Finding 01 · Paper §4.1</p>
         <h3 class="title is-4" id="finding-1-title">VLM progress is slow</h3>

@@ -401,6 +401,99 @@ function initMapOverlayPlayer() {
   }
 }
 
+function placeDetailPanelsAfterVideos() {
+  var videos = document.querySelector('.dataset-videos');
+  var switcher = document.querySelector('.detail-switcher');
+  var datasetDetails = document.getElementById('dataset-details');
+  var vqaDetails = document.getElementById('vqa-details');
+
+  if (!videos || !switcher || !datasetDetails || !vqaDetails) {
+    return;
+  }
+
+  videos.insertAdjacentElement('afterend', switcher);
+  switcher.insertAdjacentElement('afterend', datasetDetails);
+  datasetDetails.insertAdjacentElement('afterend', vqaDetails);
+}
+
+function initDetailPanels() {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-detail-target]'));
+  if (!buttons.length) {
+    return;
+  }
+
+  function setPanel(targetId, shouldOpen, shouldScroll) {
+    buttons.forEach(function(button) {
+      var panelId = button.dataset.detailTarget;
+      var panel = document.getElementById(panelId);
+      var isOpen = panelId === targetId && shouldOpen;
+      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      button.querySelector('.detail-toggle-icon').textContent = isOpen ? '−' : '+';
+      panel.hidden = !isOpen;
+    });
+
+    if (shouldOpen) {
+      window.dispatchEvent(new Event('resize'));
+      if (shouldScroll) {
+        document.getElementById(targetId).scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    }
+  }
+
+  buttons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      var targetId = button.dataset.detailTarget;
+      var isOpen = button.getAttribute('aria-expanded') === 'true';
+      setPanel(targetId, !isOpen, false);
+    });
+  });
+
+  document.querySelectorAll('a[href="#dataset-details"], a[href="#vqa-details"]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      setPanel(link.getAttribute('href').slice(1), true, false);
+    });
+  });
+
+  function openPanelFromHash(shouldScroll) {
+    var targetId = window.location.hash.slice(1);
+    if (targetId === 'dataset-details' || targetId === 'vqa-details') {
+      setPanel(targetId, true, shouldScroll);
+    }
+  }
+
+  window.addEventListener('hashchange', function() {
+    openPanelFromHash(true);
+  });
+  openPanelFromHash(false);
+}
+
+function initTeaserVideoSelector() {
+  var mainVideo = document.getElementById('teaser-main-video');
+  var options = Array.prototype.slice.call(document.querySelectorAll('.teaser-video-option'));
+  if (!mainVideo || !options.length) {
+    return;
+  }
+
+  options.forEach(function(option) {
+    option.addEventListener('click', function() {
+      var nextSource = option.dataset.videoSrc;
+      if (!nextSource) {
+        return;
+      }
+      mainVideo.src = nextSource;
+      mainVideo.load();
+      var playPromise = mainVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function() {});
+      }
+      options.forEach(function(candidate) {
+        var isActive = candidate === option;
+        candidate.classList.toggle('is-active', isActive);
+        candidate.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    });
+  });
+}
 
 $(document).ready(function() {
     // Check for click events on the navbar burger icon
@@ -441,7 +534,10 @@ $(document).ready(function() {
     }
 
     bulmaSlider.attach();
+    placeDetailPanelsAfterVideos();
     initMapOverlayPlayer();
+    initDetailPanels();
+    initTeaserVideoSelector();
 
     // Size Finding 01 charts to their actual content rather than a fixed viewport.
     document.querySelectorAll('#finding-1-details iframe').forEach(function(frame) {
