@@ -54,19 +54,19 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">🍎 NewtPhys: Do Foundation Models Understand Newtonian Physics?</h1>
+          <h1 class="title is-1 publication-title">🍎 NewtPhys: Dissecting Newtonian Understanding In Foundation Models</h1>
           <p class="publication-kind">DATASET + STUDY</p>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://sebo-the-tramp.github.io/">Sebastian Cavada</a><sup>3,*</sup>,</span>
+              <a href="https://sebo-the-tramp.github.io/">Sebastian Cavada</a><sup>3,<strong>*</strong></sup>,</span>
             <span class="author-block">
-              <a href="https://mvp18.github.io/">Soumava Paul</a><sup>1</sup>,</span>
+              <a href="https://astra-vision.github.io/">Soumava Paul</a><sup>1</sup>,</span>
             <span class="author-block">
               <a href="https://tuanhungvu.github.io/">Tuan-Hung Vu</a><sup>1,2</sup>,</span>
             <span class="author-block">
               <a href="https://abursuc.github.io/">Andrei Bursuc</a><sup>1,2</sup>,</span>
             <span class="author-block">
-              <a href="https://rdecharette.github.io/">Raoul de Charette</a><sup>1,*</sup>
+              <a href="https://rdecharette.github.io/">Raoul de Charette</a><sup>1,<strong>*</strong></sup>
             </span>
           </div>
 
@@ -77,7 +77,7 @@
           </div>
 
           <div class="is-size-6 publication-authors">
-            <span class="author-block"><sup>*</sup>These authors contributed equally</span>
+            <span class="author-block"><strong><sup>*</sup>Equal contribution (co-first authors)</strong></span>
           </div>
 
           <div class="column has-text-centered">
@@ -232,8 +232,8 @@
       <div class="column is-one-third-desktop is-half-tablet">
         <a class="finding-card" id="finding-3" href="#finding-3-details">
           <span class="finding-number">03</span>
-          <h3>Existing tools do not close the gap</h3>
-          <p>Current visual representations and external tools are not sufficient for robust physics understanding.</p>
+          <h3>Existing benchmarks cannot close the gap</h3>
+          <p>Current benchmarks do not correlate well with physics understanding.</p>
         </a>
       </div>
       <div class="column is-one-third-desktop is-half-tablet">
@@ -265,14 +265,35 @@
         <h2 class="title is-3">Dataset</h2>
         <div class="content has-text-justified">
           <p>
-            NewtPhys combines real-world DL3DV scenes with Google Scanned Objects, both represented as 3D Gaussian Splats, and simulates their interactions with a customized Newtonian solver derived from Simplicits. This makes it possible to script realistic scenes with rigid and deformable objects while recording collisions, inertia, gravity, deformation, and material stress over time.
-          </p>
-          <p>
-            The dataset uses 53 scenes and 109 objects, with 333 object trainings across physical-property variations. It contains 11K sequences rendered at 25 FPS, totaling 730K frames, and provides six dense per-pixel annotations: collisions, gravity force, material segmentation, instances, scene flow, and deformation gradient.
+            NewtPhys combines real-world scenes and objects, as 3D Gaussian Splats, and simulates interactions with a customized Newtonian solver derived from Kaolin.
           </p>
         </div>
+        <ul class="dataset-stats" aria-label="Dataset highlights">
+          <li>
+            <strong>11k sequences</strong>
+            <span>1000×560 @24&nbsp;FPS · 730K frames</span>
+          </li>
+          <li>
+            <strong>12 pixel labels / frame</strong>
+            <span class="pixel-categories">
+              <span style="--category: #cc00cc">Physics</span>
+              <span style="--category: #059100">Kinematics</span>
+              <span style="--category: #eaa200">Semantics</span>
+              <span style="--category: #0076f1">Geometry</span>
+            </span>
+          </li>
+          <li>
+            <strong>Broad scene labels</strong>
+            <span>Physical properties, collisions, trajectories, camera, etc.</span>
+          </li>
+          <li>
+            <strong>260k VQA pairs</strong>
+            <span>6 categories · 48 questions</span>
+            <span>55% video, 45% image</span>
+          </li>
+        </ul>
         <iframe
-          src="./interactive_plots/pipeline_v6.html"
+          src="./interactive_plots/pipeline_v7.html"
           title="Interactive NewtPhys dataset construction pipeline"
           loading="lazy"
           scrolling="no"
